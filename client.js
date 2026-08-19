@@ -1,5 +1,6 @@
 // 形态 C：标准第三方 bundle — Client 半（浏览器浮窗）
 // 用 ctx.connection.rpc.call 调用 Host 半的 /dirtree 通道；当前工作区 cwd 从 sessions 拿
+import React from 'react'
 export const inject = ['slots', 'sessions', 'connection']
 
 const C = { bg:'#1e1e2e', bg2:'#313244', bd:'#45475a', tx:'#cdd6f4', t2:'#a6adc8', ac:'#89b4fa', gr:'#a6e3a1', rd:'#f38ba8' }
