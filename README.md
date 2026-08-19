@@ -58,6 +58,8 @@ dsh-dir-tree/
 - **RPC**：用 `ctx.connection.rpc`（第三方可用的 Client→Host 通道），不依赖 api-remotes、不依赖 Typert 代码生成。
 - **工作区跟随**：Client 半从 `ctx.sessions` 拿当前会话 `cwd` 传给 Host；切换工作区/会话时响应式刷新。
 - **目录判断**：Host 用 `node:fs` 的 `readdir({ withFileTypes: true })` 直接拿 `Dirent.isDirectory()`，不做逐条 `stat`，大目录不卡。
+- **⚠️ `exports` 必须导出 `./package.json`**：client-modules 用 `require.resolve('<pkg>/package.json')` 定位包；只要定义了 `exports` 字段，未列出的子路径就解析失败，client 半会被**静默跳过**（不报错、不进 `window.__DSH_BOOT__`）。务必带上 `"./package.json": "./package.json"`。
+- **⚠️ Client 半必须 `import React from 'react'`**：持久化 client bundle 里 React 不是全局变量，要靠 `require('react')` 从浏览器模块表取（`react` 是平台模块之一）；直接引用全局 `React` 会在 apply 时 `ReferenceError`。
 
 ## License
 
