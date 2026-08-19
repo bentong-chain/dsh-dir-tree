@@ -14,12 +14,11 @@ await build({
   // React 由浏览器模块表/全局提供，不打包
   external: ['react', 'react-dom'],
   banner: {
-    js: `window.__ModuleLoader__.load({ id: ${JSON.stringify(ID)}, factory: (require) => {`,
+    js: `window.__ModuleLoader__.load({ id: ${JSON.stringify(ID)}, factory: (require) => {\nvar module = { exports: {} }; var exports = module.exports;`,
   },
   footer: {
     js: 'return module.exports; } });',
   },
-  intro: 'var module = { exports: {} }; var exports = module.exports;',
 })
 
 console.log('[dsh-dir-tree] client bundle built → client.bundle.js')
