@@ -4,6 +4,8 @@
 
 A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-and-drop paths, lazy loading, search, file-type icons, and auto-follow on workspace/session switch.
 
+> 📚 **三形态完整展示仓库（动态/持久化/标准 bundle 的安装与原理对比）**：[dsh-plugin-dir-tree](https://github.com/bentong-chain/dsh-plugin-dir-tree)
+
 ## 功能 Features
 
 - 📁 浮窗展示当前会话工作区目录树，右下角可最小化
@@ -14,6 +16,32 @@ A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-
 - 🎨 文件类型图标 + 目录 📁/📂 蓝色高亮 + 缩进树形线
 - 🔄 切换工作区/会话，目录树自动跟随
 - 🪟 可拖动浮窗位置
+
+## 截图 Screenshots
+
+### 主界面（浮窗 + 目录树）
+
+![主界面](docs/screenshot-main.png)
+
+右下角浮窗「📁 当前工作区」，顶部是完整路径，下面是树形目录：文件夹蓝色 + `📁` 图标 + `▶` 展开箭头，文件带类型图标。
+
+### 拖拽路径到对话框（动图）
+
+![拖拽演示](docs/drag-drop.gif)
+
+拖拽任意文件/文件夹节点到对话框输入框，自动填入完整路径。
+
+### 懒加载展开（动图）
+
+![懒加载展开](docs/lazy-load.gif)
+
+点击文件夹的 `▶` 展开子目录，只加载当前层，大目录不卡顿。
+
+### 最小化 / 恢复
+
+![最小化](docs/minimize.gif)
+
+点 `−` 或 `×` 后浮窗收起，右下角出现蓝色「📁 目录树」按钮，点击恢复。
 
 ## 安装 Install
 
@@ -90,7 +118,8 @@ dsh-dir-tree/
 ├── index.js           # Host 半（connection.rpc.handle + node:fs 列目录）
 ├── client.js          # Client 半源码（浮窗 UI + connection.rpc.call）
 ├── client.bundle.js   # 构建产物（prepare 生成，不提交）
-└── build.mjs          # prepare 脚本：esbuild 打包 client.js
+├── build.mjs          # prepare 脚本：esbuild 打包 client.js
+└── docs/              # README 截图（主界面/拖拽/懒加载/最小化）
 ```
 
 ## 技术要点 Technical Notes
