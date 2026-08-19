@@ -19,16 +19,34 @@ A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-
 
 这是 DSH 的**标准 bundle**，用 `dsh plugin add` 安装，无需源码 checkout、无需改内置包、无需创造模式。
 
-### 0. 安装 DSH CLI（若未安装）
+### 0. 安装/运行 DSH（二选一）
+
+**方式 A：全局安装（推荐，日常使用）**
 
 ```bash
 npm install -g @deepseek-ai/dsh
 ```
 
+**方式 B：npx 临时运行（不安装，偶尔试用）**
+
+```bash
+npx @deepseek-ai/dsh web
+```
+
+| | 方式 A：全局安装 | 方式 B：npx 临时运行 |
+|---|---|---|
+| 是否安装到系统 | 是，永久安装 | 否，按需临时下载运行 |
+| 命令形式 | `dsh ...`（直接可用） | `npx @deepseek-ai/dsh ...` |
+| 首次启动 | 快 | 较慢（首次需下载包） |
+| 版本 | 固定为全局安装的版本（需手动更新） | 通常为 npm 最新版 |
+| 适用场景 | 日常使用 | 偶尔试用、不想污染环境 |
+
+> 两者共用同一个 `$DSH_HOME`（默认 `~/.dsh`）和 profile 目录，插件/会话/配置完全互通，不影响下面插件的安装与使用。
+
 ### 1. 安装插件
 
 ```bash
-dsh plugin add github:bentong-chain/dsh-dir-tree
+dsh plugin --profile web add github:bentong-chain/dsh-dir-tree
 ```
 
 首次会提示在 profile 的 `pnpm-workspace.yaml` 加构建授权：
@@ -38,19 +56,27 @@ allowBuilds:
   dsh-dir-tree: true
 ```
 
-复制后重新执行 `dsh plugin add`。
+复制后重新执行 `dsh plugin --profile web add github:bentong-chain/dsh-dir-tree`。
 
 ### 2. 启动 DSH（web 界面）
 
+`dsh web` 是 `dsh --profile web` 的**硬编码别名**，完全等价；三种写法启动的都是同一个 `web` profile（`~/.dsh/profiles/web`）：
+
 ```bash
-dsh --profile web
+# 方式 A：全局安装后（推荐）
+dsh --profile web        # 或等价的别名：dsh web
+
+# 方式 B：npx 临时运行（等价于上面）
+npx @deepseek-ai/dsh web
 ```
 
-> 也可发布到 npm 后用 `dsh plugin add dsh-dir-tree` 安装。
+> 无论用哪种方式启动，插件都会正常加载，不受启动方式影响。
+
+> 也可发布到 npm 后用 `dsh plugin --profile web add dsh-dir-tree` 安装。
 
 ## 使用 Usage
 
-1. 启动 DSH（`dsh --profile web`）后，右下角出现「📁 当前工作区」浮窗
+1. 启动 DSH（`dsh --profile web` / `dsh web` / `npx @deepseek-ai/dsh web`）后，右下角出现「📁 当前工作区」浮窗
 2. 点击文件夹 `▶` 展开子目录
 3. 拖拽文件/文件夹到对话框输入框，填入完整路径
 4. 双击复制路径；搜索框过滤；点 `−`/`×` 最小化，右下角按钮恢复
