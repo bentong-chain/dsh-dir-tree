@@ -41,7 +41,13 @@ git push -u origin main
 
 ## 四、用户安装
 
-### git 安装
+### 0. 安装 DSH CLI（若未安装）
+
+```bash
+npm install -g @deepseek-ai/dsh
+```
+
+### 1. git 安装
 
 ```bash
 dsh plugin add github:<你的用户名>/dsh-dir-tree
@@ -54,7 +60,13 @@ allowBuilds:
   dsh-dir-tree: true
 ```
 
-复制后重新执行 `dsh plugin add`。之后重启 DSH 生效。
+复制后重新执行 `dsh plugin add`。
+
+### 2. 启动 DSH（web 界面）
+
+```bash
+dsh --profile web
+```
 
 ### npm 安装（可选）
 

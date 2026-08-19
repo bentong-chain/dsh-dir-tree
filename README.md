@@ -19,6 +19,14 @@ A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-
 
 这是 DSH 的**标准 bundle**，用 `dsh plugin add` 安装，无需源码 checkout、无需改内置包、无需创造模式。
 
+### 0. 安装 DSH CLI（若未安装）
+
+```bash
+npm install -g @deepseek-ai/dsh
+```
+
+### 1. 安装插件
+
 ```bash
 dsh plugin add github:bentong-chain/dsh-dir-tree
 ```
@@ -30,13 +38,19 @@ allowBuilds:
   dsh-dir-tree: true
 ```
 
-复制后重新执行 `dsh plugin add`，然后重启 DSH 生效。
+复制后重新执行 `dsh plugin add`。
+
+### 2. 启动 DSH（web 界面）
+
+```bash
+dsh --profile web
+```
 
 > 也可发布到 npm 后用 `dsh plugin add dsh-dir-tree` 安装。
 
 ## 使用 Usage
 
-1. 安装并重启后，右下角出现「📁 当前工作区」浮窗
+1. 启动 DSH（`dsh --profile web`）后，右下角出现「📁 当前工作区」浮窗
 2. 点击文件夹 `▶` 展开子目录
 3. 拖拽文件/文件夹到对话框输入框，填入完整路径
 4. 双击复制路径；搜索框过滤；点 `−`/`×` 最小化，右下角按钮恢复
