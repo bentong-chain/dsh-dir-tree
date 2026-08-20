@@ -35,5 +35,25 @@
   "devDependencies": {
     "esbuild": "^0.25.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": "bentong-chain",
+  "homepage": "https://github.com/bentong-chain/dsh-dir-tree",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bentong-chain/dsh-dir-tree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bentong-chain/dsh-dir-tree/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "plugin",
+    "directory-tree",
+    "file-tree",
+    "workspace",
+    "drag-drop"
+  ]
 }
