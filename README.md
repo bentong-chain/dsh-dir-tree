@@ -1,12 +1,12 @@
 # dsh-dir-tree
 
-> DeepSeek Harness (DSH) 浮窗**工作区目录树**插件：拖拽文件/文件夹路径到对话框、懒加载、搜索、文件类型图标，切换工作区/会话自动跟随。
+**简体中文** | [English](README.en.md)
 
-A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-and-drop paths, lazy loading, search, file-type icons, and auto-follow on workspace/session switch.
+> DeepSeek Harness (DSH) 浮窗**工作区目录树**插件：拖拽文件/文件夹路径到对话框、懒加载、搜索、文件类型图标，切换工作区/会话自动跟随。
 
 > 📚 **三形态完整展示仓库（动态/持久化/标准 bundle 的安装与原理对比）**：[dsh-plugin-dir-tree](https://github.com/bentong-chain/dsh-plugin-dir-tree)
 
-## 功能 Features
+## 功能
 
 - 📁 浮窗展示当前会话工作区目录树，右下角可最小化
 - 🌲 懒加载：点击 `▶` 展开子目录，大目录不卡顿
@@ -17,7 +17,7 @@ A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-
 - 🔄 切换工作区/会话，目录树自动跟随
 - 🪟 可拖动浮窗位置
 
-## 截图 Screenshots
+## 截图
 
 ### 主界面（浮窗 + 目录树）
 
@@ -43,7 +43,7 @@ A floating workspace **directory-tree** plugin for DeepSeek Harness (DSH): drag-
 
 点 `−` 或 `×` 后浮窗收起，右下角出现蓝色「📁 目录树」按钮，点击恢复。
 
-## 安装 Install
+## 安装
 
 这是 DSH 的**标准 bundle**，用 `dsh plugin add` 安装，无需源码 checkout、无需改内置包、无需创造模式。
 
@@ -102,14 +102,14 @@ npx @deepseek-ai/dsh web
 
 > 也可发布到 npm 后用 `dsh plugin --profile web add dsh-dir-tree` 安装。
 
-## 使用 Usage
+## 使用
 
 1. 启动 DSH（`dsh --profile web` / `dsh web` / `npx @deepseek-ai/dsh web`）后，右下角出现「📁 当前工作区」浮窗
 2. 点击文件夹 `▶` 展开子目录
 3. 拖拽文件/文件夹到对话框输入框，填入完整路径
 4. 双击复制路径；搜索框过滤；点 `−`/`×` 最小化，右下角按钮恢复
 
-## 目录结构 Structure
+## 目录结构
 
 ```
 dsh-dir-tree/
@@ -122,7 +122,7 @@ dsh-dir-tree/
 └── docs/              # README 截图（主界面/拖拽/懒加载/最小化）
 ```
 
-## 技术要点 Technical Notes
+## 技术要点
 
 - **RPC**：用 `ctx.connection.rpc`（第三方可用的 Client→Host 通道），不依赖 api-remotes、不依赖 Typert 代码生成。
 - **工作区跟随**：Client 半从 `ctx.sessions` 拿当前会话 `cwd` 传给 Host；切换工作区/会话时响应式刷新。
