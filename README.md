@@ -73,6 +73,16 @@ npx @deepseek-ai/dsh web
 
 ### 1. 安装插件
 
+**方式一：npm 安装（推荐，无需任何授权）**
+
+插件已发布到 npm，一条命令即装：
+
+```bash
+dsh plugin --profile web add dsh-dir-tree
+```
+
+**方式二：从 git 安装（无需发布 npm）**
+
 ```bash
 dsh plugin --profile web add github:bentong-chain/dsh-dir-tree
 ```
@@ -99,8 +109,6 @@ npx @deepseek-ai/dsh web
 ```
 
 > 无论用哪种方式启动，插件都会正常加载，不受启动方式影响。
-
-> 也可发布到 npm 后用 `dsh plugin --profile web add dsh-dir-tree` 安装。
 
 ## 使用
 

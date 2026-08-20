@@ -73,6 +73,16 @@ npx @deepseek-ai/dsh web
 
 ### 1. Install the plugin
 
+**Option 1: Install from npm (recommended — no authorization needed)**
+
+The plugin is published on npm, one command:
+
+```bash
+dsh plugin --profile web add dsh-dir-tree
+```
+
+**Option 2: Install from git (no npm publish involved)**
+
 ```bash
 dsh plugin --profile web add github:bentong-chain/dsh-dir-tree
 ```
@@ -99,8 +109,6 @@ npx @deepseek-ai/dsh web
 ```
 
 > No matter how you start it, the plugin loads normally — startup method doesn't matter.
-
-> You can also publish to npm and install with `dsh plugin --profile web add dsh-dir-tree`.
 
 ## Usage
 
